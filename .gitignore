@@ -23,3 +23,8 @@ backend/venv/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Antigravity Artifacts
+walkthrough.md
+implementation_plan.md
+implementation_plan_phase2.md
