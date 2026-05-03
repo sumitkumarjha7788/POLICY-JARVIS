@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lowy-navy: #0D1827;
+  --color-lowy-navy-light: #1C2637;
+  --color-lowy-cyan: #00B4D8;
+  --color-lowy-grey: #B3BEC7;
+  --color-lowy-purple: #8B5CF6;
+}
+
+:root {
+  --background: #0D1827;
+  --foreground: #FFFFFF;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  background-image: radial-gradient(circle at center, #1C2637 0%, #0D1827 100%);
+  background-attachment: fixed;
+}
+
+.lowy-glass {
+  background: rgba(28, 38, 55, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.lowy-sidebar {
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  background: #0D1827;
+}
+
+.lowy-active-tab {
+  background: #FFFFFF;
+  color: #0D1827;
+}
+
+.lowy-neon-cyan {
+  color: #00B4D8;
+  filter: drop-shadow(0 0 4px rgba(0, 180, 216, 0.6));
+}
+
+.lowy-octagon {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0% 75%, 0% 25%);
+}
+
+.lowy-card {
+  transition: transform 0.3s ease, border-color 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.lowy-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 180, 216, 0.4);
+}
+
+.all-caps-tracking {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #B3BEC7;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.scanline-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanline-effect::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to bottom, transparent, rgba(0, 180, 216, 0.05), transparent);
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+}

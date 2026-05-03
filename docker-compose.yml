@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    ports: ["8000:8000"]
+    environment:
+      POSTGRES_DB: friday_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_HOST: postgres
+      CHROMA_HOST: chroma
+      CHROMA_PORT: 8000
+      # Add API Keys here
+      INDIA_OGD_API_KEY: "YOUR_KEY_HERE"
+      US_DATA_GOV_API_KEY: "YOUR_KEY_HERE"
+    depends_on:
+      postgres:
+        condition: service_started
+      chroma:
+        condition: service_started
+
+  frontend:
+    build: ./frontend
+    ports: ["3000:3000"]
+    environment:
+      NEXT_PUBLIC_BACKEND_URL: http://localhost:8000
+    depends_on:
+      - backend
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: friday_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports: ["5432:5432"]
+    volumes: 
+      - pgdata:/var/lib/postgresql/data
+
+  chroma:
+    image: chromadb/chroma:latest
+    ports: ["8001:8000"] # Chroma typically runs on 8000 inside the container, mapping it to 8001 locally as 8000 is for backend. Wait, default chroma docker image exposes 8000
+    environment:
+      - IS_PERSISTENT=TRUE
+    volumes: 
+      - chromadata:/chroma/chroma
+
+volumes:
+  pgdata:
+  chromadata:
